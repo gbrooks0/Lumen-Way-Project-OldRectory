@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen Way Homes - SharePoint Enhanced</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        /* SharePoint Theme Variables */
+        :root {
+            --primary-color: #0078d4;
+            --secondary-color: #106ebe;
+            --success-color: #107c10;
+            --warning-color: #ff8c00;
+            --danger-color: #d13438;
+            --light-gray: #f3f2f1;
+            --medium-gray: #e1dfdd;
+            --dark-gray: #323130;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        /* SharePoint Integration Section */
+        .sharepoint-section {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .export-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .export-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--medium-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .export-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            border: 1px solid var(--medium-gray);
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .planning { color: var(--success-color); }
+        .recruitment { color: var(--danger-color); }
+        .ofsted { color: var(--warning-color); }
+        .setup { color: var(--primary-color); }
+        .training { color: #5c2d91; }
+        
+        .gantt-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            overflow-x: auto;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            border: 1px solid var(--medium-gray);
+        }
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .control-group label {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        .control-group input, .control-group select {
+            padding: 8px 12px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 4px;
+        }
+        .control-group button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-danger { background: var(--danger-color); color: white; }
+        .btn-success { background: var(--success-color); color: white; }
+        .btn-primary { background: var(--primary-color); color: white; }
+        
+        .gantt-chart {
+            min-width: 1400px;
+        }
+        .gantt-header {
+            display: grid;
+            grid-template-columns: 50px 350px repeat(17, 1fr);
+            gap: 1px;
+            margin-bottom: 10px;
+        }
+        .gantt-row {
+            display: grid;
+            grid-template-columns: 50px 350px repeat(17, 1fr);
+            gap: 1px;
+            margin-bottom: 3px;
+            align-items: center;
+        }
+        .task-checkbox {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .task-checkbox input[type="checkbox"] {
+            transform: scale(1.2);
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+        .task-name {
+            background: var(--light-gray);
+            padding: 12px;
+            font-weight: 600;
+            border-left: 4px solid var(--primary-color);
+            font-size: 11px;
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: var(--dark-gray);
+        }
+        .task-completed {
+            background: #e6f7e6 !important;
+            border-left-color: var(--success-color) !important;
+            opacity: 0.8;
+        }
+        .task-name .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--success-color);
+            transition: width 0.3s ease;
+        }
+        .week-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 4px;
+            text-align: center;
+            font-size: 9px;
+            font-weight: 600;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .week-cell {
+            height: 40px;
+            border: 1px solid var(--medium-gray);
+            position: relative;
+        }
+        .task-bar {
+            height: 28px;
+            border-radius: 14px;
+            margin: 6px 3px;
+            position: relative;
+            color: white;
+            font-size: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .task-bar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .task-bar.completed {
+            background: var(--success-color) !important;
+        }
+        
+        .planning-bg { background: linear-gradient(45deg, var(--success-color), #20c997); }
+        .recruitment-bg { background: linear-gradient(45deg, var(--danger-color), #e83e8c); }
+        .ofsted-bg { background: linear-gradient(45deg, var(--warning-color), #fd7e14); color: #000; }
+        .setup-bg { background: linear-gradient(45deg, var(--primary-color), #6610f2); }
+        .training-bg { background: linear-gradient(45deg, #5c2d91, #e83e8c); }
+        .milestone-bg { background: linear-gradient(45deg, #6c757d, #495057); }
+        
+        .category-header {
+            background: var(--dark-gray);
+            color: white;
+            font-weight: 600;
+            grid-column: 1 / -1;
+            padding: 15px;
+            margin: 20px 0 8px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .category-progress {
+            background: #495057;
+            border-radius: 12px;
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        
+        .critical-path {
+            border: 3px solid var(--danger-color);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .legend {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            border: 1px solid var(--medium-gray);
+        }
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            margin-right: 12px;
+        }
+        
+        .notes-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff4ce;
+            border-left: 4px solid var(--warning-color);
+            border-radius: 4px;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .dependency-indicator {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--warning-color);
+            color: #000;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body { margin: 10px; }
+            .dashboard { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+            .gantt-container { padding: 15px; }
+            .controls { flex-direction: column; gap: 10px; }
+            .gantt-chart { min-width: 800px; }
+        }
+
+        /* Print Styles */
+        @media print {
+            body { margin: 0; background: white; }
+            .controls, .sharepoint-section { display: none; }
+            .gantt-container { box-shadow: none; border: 1px solid #000; }
+            .gantt-chart { min-width: auto; transform: scale(0.8); transform-origin: top left; }
+            .header { background: #333 !important; color: white !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Lumen Way Homes - SharePoint Enhanced Plan</h1>
+        <p><strong>Timeline:</strong> September 8, 2025 - December 31, 2025</p>
+        <p><strong>Objective:</strong> Complete all preparation processes for Q1 2026 opening</p>
+    </div>
+    
+    <div class="sharepoint-section">
+        <h3>📊 SharePoint Integration Tools</h3>
+        <p>Export your progress data in formats optimized for SharePoint Lists and Microsoft 365 integration:</p>
+        
+        <div class="export-options">
+            <div class="export-card" onclick="exportSharePointList()">
+                <h4>📋 SharePoint List</h4>
+                <p>CSV ready for SharePoint import</p>
+            </div>
+            <div class="export-card" onclick="exportMilestones()">
+                <h4>📅 Milestone Calendar</h4>
+                <p>Key dates for Outlook integration</p>
+            </div>
+            <div class="export-card" onclick="exportStatusReport()">
+                <h4>📄 Status Report</h4>
+                <p>Executive summary for stakeholders</p>
+            </div>
+            <div class="export-card" onclick="window.print()">
+                <h4>🖨️ Print Version</h4>
+                <p>Printer-friendly format</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <div class="stat-card">
+            <div class="stat-number planning" id="planningProgress">0%</div>
+            <div>Planning & Property</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number recruitment" id="recruitmentProgress">0%</div>
+            <div>Recruitment</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number ofsted" id="ofstedProgress">0%</div>
+            <div>Ofsted Preparation</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number setup" id="setupProgress">0%</div>
+            <div>Operational Setup</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="overallProgress">0%</div>
+            <div>Overall Progress</div>
+        </div>
+    </div>
+
+    <div class="gantt-container">
+        <div class="controls">
+            <div class="control-group">
+                <label>Start Date:</label>
+                <input type="date" id="startDate" value="2025-09-08" onchange="updateTimeline()">
+            </div>
+            <div class="control-group">
+                <label>View:</label>
+                <select id="viewMode" onchange="updateView()">
+                    <option value="all">All Tasks</option>
+                    <option value="critical">Critical Path Only</option>
+                    <option value="pending">Pending Tasks</option>
+                    <option value="completed">Completed Tasks</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <button onclick="resetAll()" class="btn-danger">Reset All</button>
+            </div>
+            <div class="control-group">
+                <button onclick="exportProgress()" class="btn-success">Export JSON</button>
+            </div>
+            <div class="control-group">
+                <button onclick="importProgress()" class="btn-primary">Import Progress</button>
+            </div>
+        </div>
+        
+        <div class="gantt-chart">
+            <!-- Header -->
+            <div class="gantt-header">
+                <div style="background: var(--primary-color); color: white; padding: 10px; text-align: center; font-weight: bold;">✓</div>
+                <div class="task-name" style="background: var(--primary-color); color: white;">Task / Week Starting</div>
+                <div class="week-header">Sep 8</div>
+                <div class="week-header">Sep 15</div>
+                <div class="week-header">Sep 22</div>
+                <div class="week-header">Sep 29</div>
+                <div class="week-header">Oct 6</div>
+                <div class="week-header">Oct 13</div>
+                <div class="week-header">Oct 20</div>
+                <div class="week-header">Oct 27</div>
+                <div class="week-header">Nov 3</div>
+                <div class="week-header">Nov 10</div>
+                <div class="week-header">Nov 17</div>
+                <div class="week-header">Nov 24</div>
+                <div class="week-header">Dec 1</div>
+                <div class="week-header">Dec 8</div>
+                <div class="week-header">Dec 15</div>
+                <div class="week-header">Dec 22</div>
+                <div class="week-header">Dec 29</div>
+            </div>
+
+            <!-- PLANNING PERMISSION -->
+            <div class="category-header">
+                1. PLANNING PERMISSION & PROPERTY
+                <div class="category-progress" id="planningCategoryProgress">0/3 Complete</div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task1" onchange="updateProgress()" data-category="planning">
+                </div>
+                <div class="task-name" id="taskName1">
+                    Draft Planning Statement & Floor Plans
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"><div class="task-bar planning-bg critical-path" onclick="toggleTask('task1')">PREP</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg critical-path" onclick="toggleTask('task1')">SUBMIT</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task2" onchange="updateProgress()" data-category="planning">
+                </div>
+                <div class="task-name" id="taskName2">
+                    Planning Application Submission
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar planning-bg critical-path" onclick="toggleTask('task2')">SUBMIT</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task3" onchange="updateProgress()" data-category="planning">
+                </div>
+                <div class="task-name" id="taskName3">
+                    Planning Decision (8-12 weeks)
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg" onclick="toggleTask('task3')">WAIT</div></div>
+                <div class="week-cell"><div class="task-bar planning-bg critical-path" onclick="toggleTask('task3')">DECISION</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div>
+            </div>
+
+            <!-- RECRUITMENT -->
+            <div class="category-header">
+                2. STAFF RECRUITMENT
+                <div class="category-progress" id="recruitmentCategoryProgress">0/3 Complete</div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task4" onchange="updateProgress()" data-category="recruitment">
+                </div>
+                <div class="task-name" id="taskName4">
+                    Registered Manager Recruitment (6 weeks)
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"><div class="task-bar recruitment-bg critical-path" onclick="toggleTask('task4')">ADVERTISE</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg critical-path" onclick="toggleTask('task4')">SHORTLIST</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg critical-path" onclick="toggleTask('task4')">INTERVIEW</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg critical-path" onclick="toggleTask('task4')">SELECT</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg critical-path" onclick="toggleTask('task4')">CHECKS</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg critical-path" onclick="toggleTask('task4')">APPOINT</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task5" onchange="updateProgress()" data-category="recruitment">
+                </div>
+                <div class="task-name" id="taskName5">
+                    Deputy Manager Recruitment
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task5')">ADVERTISE</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task5')">SHORTLIST</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task5')">INTERVIEW</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task5')">APPOINT</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task6" onchange="updateProgress()" data-category="recruitment">
+                </div>
+                <div class="task-name" id="taskName6">
+                    Core Staff Team Recruitment
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task6')">PLAN</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task6')">ADVERTISE</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task6')">INTERVIEW</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task6')">APPOINT</div></div>
+                <div class="week-cell"><div class="task-bar recruitment-bg" onclick="toggleTask('task6')">CHECKS</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div>
+            </div>
+
+            <!-- OFSTED PREPARATION -->
+            <div class="category-header">
+                3. OFSTED REGISTRATION PREPARATION
+                <div class="category-progress" id="ofstedCategoryProgress">0/5 Complete</div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task7" onchange="updateProgress()" data-category="ofsted">
+                </div>
+                <div class="task-name" id="taskName7">
+                    Statement of Purpose Development
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task7')">START</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task7')">DRAFT</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task7')">REFINE</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task7')">FINAL</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task8" onchange="updateProgress()" data-category="ofsted">
+                </div>
+                <div class="task-name" id="taskName8">
+                    Policies & Procedures Development
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task8')">START</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task8')">CORE</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task8')">DRAFT</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task8')">REVIEW</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task8')">FINAL</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task9" onchange="updateProgress()" data-category="ofsted">
+                </div>
+                <div class="task-name" id="taskName9">
+                    SC1 Application Preparation
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task9')">COMPILE</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task9')">REVIEW</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task9')">READY</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task10" onchange="updateProgress()" data-category="ofsted">
+                </div>
+                <div class="task-name" id="taskName10">
+                    SC2 Applications (RI & RM)
+                    <div class="progress-bar" style="width: 0%"></div>
+                    <div class="dependency-indicator">!</div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task10')">START</div></div>
+                <div class="week-cell"><div class="task-bar ofsted-bg" onclick="toggleTask('task10')">COMPLETE</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task11" onchange="updateProgress()" data-category="ofsted">
+                </div>
+                <div class="task-name" id="taskName11">
+                    Ofsted Application Submission
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar milestone-bg critical-path" onclick="toggleTask('task11')">SUBMIT</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+
+            <!-- SETUP & PREPARATION -->
+            <div class="category-header">
+                4. OPERATIONAL SETUP
+                <div class="category-progress" id="setupCategoryProgress">0/3 Complete</div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task12" onchange="updateProgress()" data-category="setup">
+                </div>
+                <div class="task-name" id="taskName12">
+                    Property Building Work (8-12 weeks)
+                    <div class="progress-bar" style="width: 0%"></div>
+                    <div class="dependency-indicator">!</div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task12')">START</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task12')">PROGRESS</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task12')">PROGRESS</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task12')">CONTINUE</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task12')">Feb</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task12')">Mar</div></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task13" onchange="updateProgress()" data-category="setup">
+                </div>
+                <div class="task-name" id="taskName13">
+                    IT Systems & Infrastructure
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task13')">PLAN</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task13')">INSTALL</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task13')">TEST</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task13')">READY</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task14" onchange="updateProgress()" data-category="setup">
+                </div>
+                <div class="task-name" id="taskName14">
+                    Insurance & Legal Setup
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task14')">RESEARCH</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task14')">QUOTES</div></div>
+                <div class="week-cell"><div class="task-bar setup-bg" onclick="toggleTask('task14')">SECURE</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+
+            <!-- TRAINING & PREPARATION -->
+            <div class="category-header">
+                5. TRAINING & FINAL PREPARATION
+                <div class="category-progress" id="trainingCategoryProgress">0/3 Complete</div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task15" onchange="updateProgress()" data-category="training">
+                </div>
+                <div class="task-name" id="taskName15">
+                    Management Team Training Program
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task15')">PLAN</div></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task15')">DELIVER</div></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task15')">DELIVER</div></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task15')">COMPLETE</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task16" onchange="updateProgress()" data-category="training">
+                </div>
+                <div class="task-name" id="taskName16">
+                    Staff Induction Program Design
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task16')">DESIGN</div></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task16')">DEVELOP</div></div>
+                <div class="week-cell"><div class="task-bar training-bg" onclick="toggleTask('task16')">READY</div></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div>
+            </div>
+            
+            <div class="gantt-row">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task17" onchange="updateProgress()" data-category="training">
+                </div>
+                <div class="task-name" id="taskName17">
+                    Opening Readiness Assessment
+                    <div class="progress-bar" style="width: 0%"></div>
+                </div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div><div class="week-cell"></div>
+                <div class="week-cell"><div class="task-bar milestone-bg" onclick="toggleTask('task17')">ASSESS</div></div>
+                <div class="week-cell"><div class="task-bar milestone-bg critical-path" onclick="toggleTask('task17')">READY</div></div>
+                <div class="week-cell"></div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color planning-bg"></div>
+                <span>Planning & Property</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color recruitment-bg"></div>
+                <span>Staff Recruitment</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color ofsted-bg"></div>
+                <span>Ofsted Preparation</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color setup-bg"></div>
+                <span>Operational Setup</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color training-bg"></div>
+                <span>Training & Development</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color milestone-bg"></div>
+                <span>Key Milestones</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notes-section">
+        <h3>Key Updates & Critical Path Items:</h3>
+        <ul>
+            <li><strong>SharePoint Integration:</strong> Export tools now available for Lists, Calendar, and Reports</li>
+            <li><strong>Ofsted Application:</strong> Can be submitted while awaiting planning approval (moved to November)</li>
+            <li><strong>RM Recruitment:</strong> Extended to 6 weeks total to ensure quality candidate</li>
+            <li><strong>SC2 Timing:</strong> Moved to November when SC1 documents are ready</li>
+            <li><strong>Building Work:</strong> Starts post-planning approval, extends into Feb/March 2026</li>
+            <li><strong>Critical Dependencies:</strong> Tasks with "!" indicator depend on other tasks completing first</li>
+        </ul>
+    </div>
+
+    <script>
+        // Task definitions - using the working structure from the original
+        const taskData = {
+            planning: ['task1', 'task2', 'task3'],
+            recruitment: ['task4', 'task5', 'task6'],
+            ofsted: ['task7', 'task8', 'task9', 'task10', 'task11'],
+            setup: ['task12', 'task13', 'task14'],
+            training: ['task15', 'task16', 'task17']
+        };
+
+        function toggleTask(taskId) {
+            const checkbox = document.getElementById(taskId);
+            if (checkbox) {
+                checkbox.checked = !checkbox.checked;
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            // Update individual tasks
+            Object.values(taskData).flat().forEach(taskId => {
+                const checkbox = document.getElementById(taskId);
+                if (!checkbox) return;
+                
+                const taskNumber = taskId.replace('task', '');
+                const taskName = document.getElementById('taskName' + taskNumber);
+                if (!taskName) return;
+                
+                const progressBar = taskName.querySelector('.progress-bar');
+                if (!progressBar) return;
+                
+                if (checkbox.checked) {
+                    progressBar.style.width = '100%';
+                    taskName.classList.add('task-completed');
+                    
+                    const row = checkbox.closest('.gantt-row');
+                    if (row) {
+                        const taskBars = row.querySelectorAll('.task-bar');
+                        taskBars.forEach(bar => bar.classList.add('completed'));
+                    }
+                } else {
+                    progressBar.style.width = '0%';
+                    taskName.classList.remove('task-completed');
+                    
+                    const row = checkbox.closest('.gantt-row');
+                    if (row) {
+                        const taskBars = row.querySelectorAll('.task-bar');
+                        taskBars.forEach(bar => bar.classList.remove('completed'));
+                    }
+                }
+            });
+
+            // Update category progress
+            Object.keys(taskData).forEach(category => {
+                const categoryTasks = taskData[category];
+                const completed = categoryTasks.filter(taskId => {
+                    const checkbox = document.getElementById(taskId);
+                    return checkbox && checkbox.checked;
+                }).length;
+                const total = categoryTasks.length;
+                const percentage = Math.round((completed / total) * 100);
+                
+                const progressElement = document.getElementById(category + 'Progress');
+                const categoryProgressElement = document.getElementById(category + 'CategoryProgress');
+                
+                if (progressElement) {
+                    progressElement.textContent = percentage + '%';
+                }
+                if (categoryProgressElement) {
+                    categoryProgressElement.textContent = completed + '/' + total + ' Complete';
+                }
+            });
+
+            // Update overall progress
+            const allTasks = Object.values(taskData).flat();
+            const totalCompleted = allTasks.filter(taskId => {
+                const checkbox = document.getElementById(taskId);
+                return checkbox && checkbox.checked;
+            }).length;
+            const overallPercentage = Math.round((totalCompleted / allTasks.length) * 100);
+            
+            const overallProgressElement = document.getElementById('overallProgress');
+            if (overallProgressElement) {
+                overallProgressElement.textContent = overallPercentage + '%';
+            }
+        }
+
+        function updateTimeline() {
+            console.log('Timeline updated with new start date');
+        }
+
+        function updateView() {
+            const viewMode = document.getElementById('viewMode').value;
+            const rows = document.querySelectorAll('.gantt-row');
+            
+            rows.forEach(row => {
+                const checkbox = row.querySelector('input[type="checkbox"]');
+                const isCritical = row.querySelector('.critical-path') !== null;
+                const isCompleted = checkbox && checkbox.checked;
+                
+                switch(viewMode) {
+                    case 'critical':
+                        row.style.display = isCritical ? 'grid' : 'none';
+                        break;
+                    case 'pending':
+                        row.style.display = !isCompleted ? 'grid' : 'none';
+                        break;
+                    case 'completed':
+                        row.style.display = isCompleted ? 'grid' : 'none';
+                        break;
+                    default:
+                        row.style.display = 'grid';
+                }
+            });
+        }
+
+        function resetAll() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                Object.values(taskData).flat().forEach(taskId => {
+                    const checkbox = document.getElementById(taskId);
+                    if (checkbox) {
+                        checkbox.checked = false;
+                    }
+                });
+                updateProgress();
+            }
+        }
+
+        function exportProgress() {
+            const progressData = {
+                exportDate: new Date().toISOString(),
+                overallProgress: '',
+                categoryProgress: {},
+                taskStatus: {}
+            };
+
+            const overallElement = document.getElementById('overallProgress');
+            if (overallElement) {
+                progressData.overallProgress = overallElement.textContent;
+            }
+
+            Object.keys(taskData).forEach(category => {
+                const progressElement = document.getElementById(category + 'Progress');
+                if (progressElement) {
+                    progressData.categoryProgress[category] = progressElement.textContent;
+                }
+            });
+
+            Object.values(taskData).flat().forEach(taskId => {
+                const checkbox = document.getElementById(taskId);
+                if (checkbox) {
+                    progressData.taskStatus[taskId] = checkbox.checked;
+                }
+            });
+
+            const dataStr = JSON.stringify(progressData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lumen-way-progress-' + new Date().toISOString().split('T')[0] + '.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importProgress() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const progressData = JSON.parse(e.target.result);
+                            if (progressData.taskStatus) {
+                                Object.keys(progressData.taskStatus).forEach(taskId => {
+                                    const checkbox = document.getElementById(taskId);
+                                    if (checkbox) {
+                                        checkbox.checked = progressData.taskStatus[taskId];
+                                    }
+                                });
+                                updateProgress();
+                                alert('Progress imported successfully!');
+                            }
+                        } catch (error) {
+                            alert('Error importing file. Please ensure it is a valid JSON export.');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        // SharePoint Export Functions
+        function exportSharePointList() {
+            const taskDetails = {
+                'task1': 'Draft Planning Statement & Floor Plans',
+                'task2': 'Planning Application Submission',
+                'task3': 'Planning Decision (8-12 weeks)',
+                'task4': 'Registered Manager Recruitment (6 weeks)',
+                'task5': 'Deputy Manager Recruitment',
+                'task6': 'Core Staff Team Recruitment',
+                'task7': 'Statement of Purpose Development',
+                'task8': 'Policies & Procedures Development',
+                'task9': 'SC1 Application Preparation',
+                'task10': 'SC2 Applications (RI & RM)',
+                'task11': 'Ofsted Application Submission',
+                'task12': 'Property Building Work (8-12 weeks)',
+                'task13': 'IT Systems & Infrastructure',
+                'task14': 'Insurance & Legal Setup',
+                'task15': 'Management Team Training Program',
+                'task16': 'Staff Induction Program Design',
+                'task17': 'Opening Readiness Assessment'
+            };
+
+            let csvContent = 'Title,Category,Status,Priority,Due Date,Notes\n';
+            
+            Object.keys(taskData).forEach(category => {
+                taskData[category].forEach(taskId => {
+                    const checkbox = document.getElementById(taskId);
+                    const status = checkbox && checkbox.checked ? 'Completed' : 'In Progress';
+                    const row = checkbox ? checkbox.closest('.gantt-row') : null;
+                    const isCritical = row ? row.querySelector('.critical-path') !== null : false;
+                    const priority = isCritical ? 'High' : 'Normal';
+                    
+                    csvContent += `"${taskDetails[taskId]}","${category.charAt(0).toUpperCase() + category.slice(1)}","${status}","${priority}","","Lumen Way Homes Setup"\n`;
+                });
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lumen-way-sharepoint-tasks.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportMilestones() {
+            const milestones = [
+                { task: 'Planning Statement Due', date: '2025-09-19', category: 'Planning' },
+                { task: 'Planning Application Submitted', date: '2025-09-22', category: 'Planning' },
+                { task: 'Registered Manager Appointed', date: '2025-10-20', category: 'Recruitment' },
+                { task: 'Planning Decision Expected', date: '2025-11-24', category: 'Planning' },
+                { task: 'Ofsted Application Submitted', date: '2025-11-17', category: 'Ofsted' },
+                { task: 'Ready for Opening', date: '2025-12-23', category: 'Milestone' }
+            ];
+
+            let csvContent = 'Subject,Start Date,End Date,All Day Event,Description,Location,Categories\n';
+            
+            milestones.forEach(milestone => {
+                csvContent += `"${milestone.task}","${milestone.date}","${milestone.date}","TRUE","Lumen Way Homes preparation milestone","Lumen Way Homes","${milestone.category}"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lumen-way-milestones.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportStatusReport() {
+            const date = new Date().toLocaleDateString('en-GB');
+            const overallProgress = document.getElementById('overallProgress').textContent;
+            
+            let report = `LUMEN WAY HOMES - PROJECT STATUS REPORT\n`;
+            report += `Generated: ${date}\n`;
+            report += `Overall Progress: ${overallProgress}\n\n`;
+            
+            report += `CATEGORY BREAKDOWN:\n`;
+            Object.keys(taskData).forEach(category => {
+                const progressElement = document.getElementById(category + 'Progress');
+                const categoryProgressElement = document.getElementById(category + 'CategoryProgress');
+                if (progressElement && categoryProgressElement) {
+                    report += `${category.charAt(0).toUpperCase() + category.slice(1)}: ${progressElement.textContent} (${categoryProgressElement.textContent})\n`;
+                }
+            });
+            
+            report += `\nCRITICAL PATH ITEMS:\n`;
+            report += `- Planning statement submission (Week of Sept 8-15)\n`;
+            report += `- Registered Manager recruitment (6 weeks from Sept 8)\n`;
+            report += `- Ofsted application submission (Mid November)\n`;
+            report += `- Opening readiness assessment (End December)\n\n`;
+            
+            report += `NEXT ACTIONS:\n`;
+            const incompleteTasks = Object.values(taskData).flat().filter(taskId => {
+                const checkbox = document.getElementById(taskId);
+                return checkbox && !checkbox.checked;
+            });
+            
+            if (incompleteTasks.length > 0) {
+                report += `${incompleteTasks.length} tasks remaining to complete.\n`;
+            } else {
+                report += `All preparation tasks completed - ready for opening!\n`;
+            }
+
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `lumen-way-status-report-${new Date().toISOString().split('T')[0]}.txt`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize when page loads - using exact same pattern as working version
+        window.addEventListener('load', function() {
+            updateProgress();
+            console.log('SharePoint Enhanced Gantt chart loaded successfully');
+        });
+    </script>
+</body>
+</html>
